@@ -190,12 +190,14 @@ namespace xRoadMap.Module
 
             (var cippo, var offset) = GetMetricaPair(chilometrica);
 
-            Cippo cp = null;
-            if (offset >= 0)
-                cp = strada.Cippi.OrderBy(c => c.Misura).Where(c => c.Misura >= cippo * 1000).FirstOrDefault();
-            else
-                cp = strada.Cippi.OrderByDescending(c => c.Misura).Where(c => c.Misura <= cippo * 1000).FirstOrDefault();
-
+            Cippo cp = strada.Cippi.FirstOrDefault(c=>c.Misura == cippo*1000+offset);
+            if (cp == null)
+            {
+                if (offset >= 0)
+                    cp = strada.Cippi.OrderBy(c => c.Misura).Where(c => c.Misura >= cippo * 1000).FirstOrDefault();
+                else
+                    cp = strada.Cippi.OrderByDescending(c => c.Misura).Where(c => c.Misura <= cippo * 1000).FirstOrDefault();
+            }
             if (cp != null && cp.Shape != null && strada.Shape != null)
             {
                 // Calcola la misura lineare del cippo sulla shape della strada
